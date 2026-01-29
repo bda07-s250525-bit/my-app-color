@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
+
+:root {
+    --main-bg-color: #f0f2f5;
+    --container-bg-color: #ffffff;
+    --primary-text-color: #333;
+    --secondary-text-color: #666;
+    --accent-color: #4CAF50; /* Green */
+    --accent-color-dark: #45a049;
+    --ball-color-1: #f44336; /* Red */
+    --ball-color-2: #ff9800; /* Orange */
+    --ball-color-3: #ffeb3b; /* Yellow */
+    --ball-color-4: #2196f3; /* Blue */
+    --ball-color-5: #9c27b0; /* Purple */
+    --ball-color-6: #795548; /* Brown */
+
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Nanum Gothic', sans-serif;
+    background-color: var(--main-bg-color);
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: var(--container-bg-color);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    padding: 2rem;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--accent-color);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: var(--secondary-text-color);
+    line-height: 1.6;
+}
+
+.loading-spinner {
+    border: 8px solid #f3f3f3; /* Light grey */
+    border-top: 8px solid var(--accent-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+    display: none; /* Initially hidden */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.lotto-display {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.lotto-ball {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.lotto-ball:hover {
+    transform: scale(1.1);
+}
+
+/* Color variations for the balls */
+.ball-color-1 { background: linear-gradient(135deg, #f44336, #b71c1c); }
+.ball-color-2 { background: linear-gradient(135deg, #ff9800, #e65100); }
+.ball-color-3 { background: linear-gradient(135deg, #ffeb3b, #fbc02d); color: #333;}
+.ball-color-4 { background: linear-gradient(135deg, #2196f3, #0d47a1); }
+.ball-color-5 { background: linear-gradient(135deg, #9c27b0, #4a148c); }
+.ball-color-6 { background: linear-gradient(135deg, #795548, #3e2723); }
+
+
+#generate-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+#generate-btn:hover {
+    background-color: var(--accent-color-dark);
+    transform: translateY(-2px);
+}
+
+#generate-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.stats-container {
+    margin-top: 3rem;
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.stats-container h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-text-color);
+}
+
+.top-numbers {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.top-number-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.top-number-ball {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ddd;
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+footer {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .lotto-ball {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    #generate-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
